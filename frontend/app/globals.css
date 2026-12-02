@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  --ground: #0b0e14;
+  --surface: #141a26;
+  --surface-raised: #1d2634;
+  --ink: #f8fafc;
+  --ink-soft: #c3cedb;
+  --muted: #9aa6b2;
+  --border: #2b3546;
+  --border-strong: #46536a;
+
+  --accent: #7692ff;
+  --accent-2: #abd2fa;
+  --accent-hover: #93a9ff;
+  --accent-soft: #1e2a5c;
+  --on-accent: #0b0e14;
+
+  --panel: #1d2634;
+  --panel-fg: #f8fafc;
+
+  --level-1: #4d5f9e;
+  --level-2: #7692ff;
+  --level-3: #abd2fa;
+  --level-track: #232d3d;
+
+  --level-1-bg: #1a2440;
+  --level-1-fg: #a9b6e0;
+  --level-2-bg: #23347e;
+  --level-2-fg: #c3d0ff;
+  --level-3-bg: #abd2fa;
+  --level-3-fg: #0b0e14;
+
+  --t-touch: #4a6df0;
+  --t-status: #7692ff;
+  --t-wellbeing: #abd2fa;
+
+  /* Fluid type scale: continuous from 320px to 2560px */
+  --fs-xs: clamp(0.75rem, 0.727rem + 0.114vw, 0.8125rem);
+  --fs-sm: clamp(0.8125rem, 0.767rem + 0.227vw, 0.9375rem);
+  --fs-base: clamp(0.9375rem, 0.892rem + 0.227vw, 1.0625rem);
+  --fs-lg: clamp(1.0625rem, 0.972rem + 0.455vw, 1.3125rem);
+  --fs-xl: clamp(1.25rem, 1.068rem + 0.909vw, 1.75rem);
+  --fs-2xl: clamp(1.5rem, 1.136rem + 1.818vw, 2.5rem);
+  --fs-3xl: clamp(1.875rem, 1.284rem + 2.955vw, 3.5rem);
+
+  /* Fluid rhythm */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --space-section: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+  --space-block: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+
+  --shell-max: 1200px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+/* Container widens on large monitors instead of stranding them in gutters. */
+@media (min-width: 1600px) {
+  :root {
+    --shell-max: 1440px;
+  }
+}
+@media (min-width: 2000px) {
+  :root {
+    --shell-max: 1680px;
+  }
+}
+@media (min-width: 2560px) {
+  :root {
+    --shell-max: 1920px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Motion is opt-out at the source, not per-component. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
